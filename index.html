@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visionige | Women in Leadership</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1A365D;
+            --teal: #38B2AC;
+            --gold: #D4AF37;
+            --light: #F7FAFC;
+            --gray: #718096;
+            --white: #FFFFFF;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2D3748;
+            background-color: var(--white);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, #2D3748 100%);
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--teal);
+            color: var(--white);
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: 2px solid var(--teal);
+        }
+        
+        .cta-button:hover {
+            background: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(56, 178, 172, 0.2);
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+        
+        .logo {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .nav-menu a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-menu a:hover {
+            color: var(--teal);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Horizontal Cards - Program Overview */
+        .horizontal-cards {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .horizontal-card {
+            flex: 1;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .horizontal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+        
+        .horizontal-card h3 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        /* Why Visionige Cards */
+        .why-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .why-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .why-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .why-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        
+        /* Signature Programs */
+        .program-cards {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .program-card {
+            flex: 1;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .program-header {
+            background: linear-gradient(135deg, var(--navy) 0%, #2D3748 100%);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .program-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .program-content {
+            padding: 30px;
+        }
+        
+        .program-content h3 {
+            color: var(--navy);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .program-cta {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .program-cta .cta-button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            flex: 1;
+            text-align: center;
+        }
+        
+        /* Custom Program */
+        .custom-program {
+            background: linear-gradient(135deg, var(--navy) 0%, #2D3748 100%);
+            color: var(--white);
+            padding: 60px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .custom-program h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .custom-program p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .custom-program .cta-button {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+        
+        .custom-program .cta-button:hover {
+            background: transparent;
+            color: var(--white);
+        }
+        
+        /* Final CTA Before FAQ */
+        .final-cta {
+            background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(38, 70, 115, 0.9)), url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+            margin: 40px 0;
+            border-radius: 20px;
+        }
+        
+        .final-cta h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .final-cta p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .final-cta .cta-button {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+        
+        .final-cta .cta-button:hover {
+            background: transparent;
+            color: var(--white);
+        }
+        
+        /* FAQ */
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--teal);
+        }
+        
+        .faq-item h3 {
+            color: var(--navy);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Light Background Sections */
+        .light-bg {
+            background-color: var(--light);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">Visionige</a>
+            <div class="nav-menu">
+                <a href="#program-overview">Your Journey</a>
+                <a href="#signature-programs">Signature Programs</a>
+                <a href="#why-visionige">Why Visionige</a>
+                <a href="#faq">FAQ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Lead Your Life, Not Just Your Schedule</h1>
+            <p>Achieve clarity and success across all roles in your next quarter</p>
+            <a href="#signature-programs" class="cta-button">Start Your Transformation</a>
+        </div>
+    </header>
+
+    <!-- Program Overview -->
+    <section id="program-overview">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lead Your Life on Your Terms</h2>
+                <p>From overwhelmed juggler to intentional, empowered leader</p>
+            </div>
+            
+            <div class="horizontal-cards">
+                <div class="horizontal-card">
+                    <div class="card-icon">
+                        <i class="fas fa-question"></i>
+                    </div>
+                    <h3>Who Is This For?</h3>
+                    <p>For the woman navigating multiple roles who wants resilience, deep confidence, and energized balance to live and lead with purpose.</p>
+                </div>
+                
+                <div class="horizontal-card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>What will you gain?</h3>
+                    <p>Gain clarity to decide, confidence to lead, and calm to sustain your pace. Build resilience and focused action for a balanced, influential life.</p>
+                </div>
+                
+                <div class="horizontal-card">
+                    <div class="card-icon">
+                        <i class="fas fa-arrows-alt-h"></i>
+                    </div>
+                    <h3>How It Works</h3>
+                    <p>We begin with your goals and challenges, then shape a clear path through confidential support that strengthens your decisions, boundaries, and daily balance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Programs -->
+    <section id="signature-programs" class="light-bg">
+        <div class="container">
+            <div class="section-title">
+                <h2>Signature Programs</h2>
+            </div>
+            
+            <div class="program-cards">
+                <div class="program-card">
+                    <div class="program-header">
+                        <div class="program-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <h3>Entrepreneurial Evolution</h3>
+                    </div>
+                    <div class="program-content">
+                        <p>Build a purpose-driven business with clarity, confidence, and momentum. Turn your vision into reality and achieve success that aligns with your values and direction.</p>
+                        <div class="program-cta">
+                            <a href="#" class="cta-button">Start Your Journey</a>
+                            <a href="#" class="cta-button" style="background: transparent; color: var(--teal); border-color: var(--teal);">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-header">
+                        <div class="program-icon">
+                            <i class="fas fa-feather-alt"></i>
+                        </div>
+                        <h3>Rise, Even When It's Heavy</h3>
+                    </div>
+                    <div class="program-content">
+                        <p>For the woman carrying everything. Rebuild resilience, lead with clarity, and create a lasting balance that supports your life, work, and the roles you hold.</p>
+                        <div class="program-cta">
+                            <a href="#" class="cta-button">Start Your Journey</a>
+                            <a href="#" class="cta-button" style="background: transparent; color: var(--teal); border-color: var(--teal);">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-header">
+                        <div class="program-icon">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                        <h3>Thrive Through Menopause</h3>
+                    </div>
+                    <div class="program-content">
+                        <p>Menopause isn't a pause. Embrace this transition with strength and self-awareness to thrive with clarity, emotional balance, and renewed personal power.</p>
+                        <div class="program-cta">
+                            <a href="#" class="cta-button">Start Your Journey</a>
+                            <a href="#" class="cta-button" style="background: transparent; color: var(--teal); border-color: var(--teal);">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="custom-program">
+                <h3>Not sure which path fits you?</h3>
+                <p>Create your custom coaching plan.</p>
+                <a href="#" class="cta-button">Design My Program</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Visionige -->
+    <section id="why-visionige">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Visionige</h2>
+                <p>Sharper clarity. Better Performance. Results you can sustain</p>
+            </div>
+            
+            <div class="why-cards">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-chess-knight"></i>
+                    </div>
+                    <h3>Clarity That Leads</h3>
+                    <p>Gain sharper clarity to decide faster, act smarter, and move forward with confidence in complex situations.</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h3>Resilience That Sustains</h3>
+                    <p>Strengthen your emotional and mental resilience, so you perform consistently, even under pressure and shifting demands.</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Progress With Direction</h3>
+                    <p>Achieve focused, measurable progress in life and work through clear priorities and aligned, strategic action.</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>Results You Maintain</h3>
+                    <p>Create lasting changes with habits, boundaries, and decisions that support consistent performance across all roles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Before FAQ -->
+    <div class="container">
+        <div class="final-cta">
+            <h2>Ready to Rise on Your Terms?</h2>
+            <p>Let's Talk</p>
+            <a href="#program-overview" class="cta-button">Start Your Transformation</a>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <section id="faq" class="light-bg">
+        <div class="container">
+            <div class="section-title">
+                <h2>FAQ — What you might be wondering</h2>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h3>What kind of results can I expect?</h3>
+                    <p>Gain clearer direction, stronger confidence, and sustainable momentum across life, work, leadership, or business. This coaching creates real, lasting transformation tailored to your goals.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>Is this just for entrepreneurs or career women?</h3>
+                    <p>No. It's for any woman navigating change executives, mothers, founders, or those in transition. If you want clarity, balance, or a new direction, this meets you exactly where you are.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>I'm already stretched — how will this help, not add pressure?</h3>
+                    <p>No. Coaching here relieves pressure — not adds to it. Sessions help you build clarity, boundaries, and balance without overwhelming. It becomes your space to pause, reset, and move forward intentionally.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>What makes this coaching different?</h3>
+                    <p>It blends 25+ years of executive experience with deep personal growth. You get strategic insight, emotional clarity, and a confidential space where transformation is practical, grounded, and sustainable.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>Can I start with a single session or call?</h3>
+                    <p>Yes. Many begin with a discovery session to explore goals, ask questions, and see if it's the right fit no pressure, no commitment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Visionige</div>
+                <p style="margin-bottom: 40px;">Empowering women in leadership to achieve clarity, resilience, and sustainable success.</p>
+                <div class="copyright">
+                    &copy; 2023 Visionige. All rights reserved. | Women in Leadership Coaching
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
